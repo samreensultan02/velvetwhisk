@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cakes | Velvet Whisk</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://kit.fontawesome.com/a2e0ad0e5c.js" crossorigin="anonymous"></script>
+
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMyhNCXKBsq5oEZF2eEE2mnJXIkvPDl1Q4yQ&s" alt="Velvet Whisk Logo">
+    <span>Velvet Whisk</span>
+  </div>
+
+  <div class="nav-toggle" onclick="toggleMenu(this)">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cakes.html" class="active">Cakes</a></li>
+    <li><a href="coffee.html">Coffee & Drinks</a></li>
+    <li><a href="snacks.html">Snacks</a></li>
+    <li><a href="menu section/menuuu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+function toggleMenu(x) {
+  x.classList.toggle("open");
+  document.getElementById("nav-links").classList.toggle("show");
+}
+</script>
+
+
+  <!-- cake Categories -->
+<section class="cake-categories">
+  <h2 class="cake-heading mt-5">Cake Categories</h2>
+  <div class="categories">
+    <button class="btn" onclick="document.getElementById('birthday').scrollIntoView({behavior:'smooth'})">Birthday Cakes</button>
+    <button class="btn" onclick="document.getElementById('wedding').scrollIntoView({behavior:'smooth'})">Wedding Cakes</button>
+    <button class="btn" onclick="document.getElementById('cupcakes').scrollIntoView({behavior:'smooth'})">Cupcakes</button>
+    <button class="btn" onclick="document.getElementById('custom').scrollIntoView({behavior:'smooth'})">Custom Cakes</button>
+</div>
+</section>
+
+  <!--  Birthday Cakes -->
+    <section class="menu" id="birthday">
+    <h2 class="m-3">Birthday Cakes</h2>
+    <div class="menu-items">
+      <div class="card"><img src="https://bakerstable.net/wp-content/uploads/2023/05/oreo-cake-25-e1684290108950.jpg" alt=""><h3>Oreo Blast</h3><p>Loaded with crunchy Oreo bits and cream.</p></div>
+      <div class="card"><img src="https://www.sweetandsavorybyshinee.com/wp-content/uploads/2024/03/Vanilla-Cake-1.jpg" alt=""><h3>Rainbow Sprinkle</h3><p>Colorful layers with vanilla frosting.</p></div>
+      <div class="card"><img src="https://crumbsandcaramel.com/wp-content/uploads/2020/10/WS-Skull-Cake-Hero-Blog.jpg" alt=""><h3>Chocolate Overload</h3><p>Perfect for every chocolate lover’s birthday.</p></div>
+    </div>
+  </section> 
+
+  <!-- Wedding Cakes -->
+  <section class="menu" id="wedding">
+    <h2>Wedding Cakes</h2>
+    <div class="menu-items">
+      <div class="card"><img src="https://www.couture-cakes.co.uk/wp-content/uploads/2019/01/Gold-glitter-wedding-cake.jpg" alt=""><h3>Golden Glam</h3><p>Gold shimmer cake for your big day.</p></div>
+      <div class="card"><img src="https://whimsicalwonderlandweddings.com/wp-content/uploads/2023/04/Semi-Naked-Wedding-Cake-Flowers-White-Rose-Idea-Wyldbee-Photography-720x1080.jpg" alt=""><h3>Floral Fantasy</h3><p>Fresh flowers and creamy perfection.</p></div>
+      <div class="card"><img src="https://i.pinimg.com/564x/13/f6/6b/13f66bc4c91a31b728e6b48d4e96e989.jpg" alt=""><h3>Classic White Tier</h3><p>Elegant design with fondant roses.</p></div>
+    </div>
+  </section>
+
+  <!-- Cupcakes -->
+  <section class="menu" id="cupcakes">
+    <h2>Cupcakes</h2>
+    <div class="menu-items">
+      <div class="card"><img src="https://allshecooks.com/wp-content/uploads/2017/01/valentines-cupcake.jpg" alt=""><h3>Red Velvet Cupcake</h3><p>Mini delight topped with cream cheese swirl.</p></div>
+      <div class="card"><img src="https://laneandgreyfare.com/wp-content/uploads/2023/10/Chocolate-Chip-Cupcakes-1.jpg" alt=""><h3>Chocolate Chip Cupcake</h3><p>Soft, moist and filled with chocolate chips.</p></div>
+      <div class="card"><img src="https://sallysbakingaddiction.com/wp-content/uploads/2016/08/homemade-vanilla-cupcakes-with-vanilla-buttercream.jpg" alt=""><h3>Vanilla Frost</h3><p>Classic vanilla with a buttery touch.</p></div>
+    </div>
+  </section>
+
+  <!-- Custom Cakes -->
+  <section class="menu" id="custom">
+    <h2>Custom Cakes</h2>
+    <p>Want something unique? Customize your own cake!</p>
+    <div class="menu-items">
+      <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzqdiFf5ChL6s_jiNRiD1_4Tk3sWMK1AcKn9gq0zM0cwoiEshTA9aWSHKG79dXX0f_n9s&usqp=CAU" alt=""><h3>Photo Cakes</h3><p>Personalize with your favorite picture.</p></div>
+      <div class="card"><img src="https://sachascakes.com/cdn/shop/products/SmallCakesAll8.png?v=1667828438" alt=""><h3>Theme Cakes</h3><p>Cartoon, movie or floral themes — we bake it all.</p></div>
+      <div class="card"><img src="https://www.giftjaipur.com/image/cache/catalog/products%20images/gift-in-a-cake-side-2-500x500.jpg" alt=""><h3>Surprise Cakes</h3><p>Hidden gifts or messages inside your cake!</p></div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="bestsellers">
+    <h2>Our Best Sellers</h2>
+    <div class="menu-items">
+      <div class="card"><img src="https://www.homecookingadventure.com/wp-content/uploads/2022/01/ferrero_rochercake_main.jpg" alt=""><h3>Ferrero Rocher Cake</h3><p>Chocolate sponge layered with hazelnut cream.</p></div>
+      <div class="card"><img src="https://richanddelish.com/wp-content/uploads/2022/03/biscoff-lotus-cake.jpg" alt=""><h3>Lotus Biscoff Cake</h3><p>Caramel delight topped with crushed biscoff.</p></div>
+      <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiJqQJxiiCvzDw03NBnjrzYb9gxDPKiTwwZg&s" alt=""><h3>Oreo Delight</h3><p>Cookies, cream, and pure indulgence.</p></div>
+    </div>
+  </section>
+
+  <!-- Custom Order Form -->
+  <section class="custom-order">
+    <h2>Order Your Custom Cake</h2>
+    <form id="customOrderForm">
+      <input type="text" id="customerName" placeholder="Your Name" required>
+      <input type="text" id="cakeType" placeholder="Cake Type (Chocolate, Vanilla...)" required>
+      <input type="text" id="size" placeholder="Size (1kg, 2kg...)" required>
+      <textarea id="specialRequest" placeholder="Any special request..."></textarea>
+  <a href="./menu section/menuuu.html" type="submit" class="btn btn-outline-dark fw-bold">Place Order</a>
+    </form>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section class="reviews">
+    <h2>What Our Customers Say</h2>
+    <div class="review-cards">
+      <div class="review">
+        <blockquote>"The best cake I’ve ever had! Soft, rich, and gorgeous."</blockquote>
+        <h4>- Ayesha</h4>
+      </div>
+      <div class="review">
+        <blockquote>"Ordered a wedding cake — it was beyond perfect!"</blockquote>
+        <h4>- Sara</h4>
+      </div>
+      <div class="review">
+        <blockquote>"Loved the cupcakes! So moist and fresh."</blockquote>
+        <h4>- Fatima</h4>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer>
+  <div class="f-m">
+  <div class=" footer-top">
+    <hr class="line-left">
+    <div class="social-icons">
+     <a class="text-white" href="https://www.facebook.com/">FB</a>  |
+      <a class="text-white" href="https://www.instagram.com/">Insta</a>  |
+      <a class="text-white" href="https://www.youtube.com/">YouTube</a>  |
+      <a class="text-white" href="https://www.twitter.com/">X</a>  |
+      <a class="text-white" href="https://wwww.tiktok.com/">TikTok</a>  
+    </div>
+    <hr class="line-right">
+  </div>
+
+
+  <div class="footer-middle">
+    <h2 class="footer-brand">Velvet Whisk</h2>
+    <p class="">copyright © 2025 Velvet Whisk | Made with Love</p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a> |
+      <a href="cakes.html">Cakes</a> |
+      <a href="coffee.html">Coffees & Drinks</a> |
+      <a href="snacks.html">Snacks</a> |
+      <a href="menu section/menuuu.html">Menu</a> |
+ <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  </div>
+</footer>
+
+
+
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

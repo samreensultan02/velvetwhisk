@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snacks | Velvet Whisk</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e0ad0e5c.js" crossorigin="anonymous"></script>
+<!-- firebase sdk -->
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+   </head>
+<body>
+
+<nav class="snack-nv pe-5 pt-2 pb-2 navbar">
+  <div class="brand">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMyhNCXKBsq5oEZF2eEE2mnJXIkvPDl1Q4yQ&s" alt="Velvet Whisk Logo">
+    <span>Velvet Whisk</span>
+  </div>
+
+  <div class="nav-toggle" onclick="toggleMenu(this)">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cakes.html">Cakes</a></li>
+    <li><a href="coffee.html">Coffee & Drinks</a></li>
+    <li><a href="snacks.html" class="active">Snacks</a></li>
+    <li><a href="menu section/menuuu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+  <!-- Mini Menu -->
+  <div class="mini-menu">
+    <a href="#savory">Savory</a>
+    <a href="#sweet">Sweet</a>
+    <a href="#quick">Quick Bites</a>
+    <a href="#signature">Signature</a>
+  </div>
+
+  <!-- Savory Snacks -->
+  <section class="menu" id="savory">
+    <h2>Savory Snacks</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8NeTIuE89hkJUjct8_W2a-XBYLEobyKBxzQ&s" alt="">
+        <h3>Garlic Breadsticks</h3>
+        <p>Soft, buttery breadsticks with a garlic twist.</p>
+      </div>
+      <div class="card">
+        <img src="https://www.spendwithpennies.com/wp-content/uploads/2021/12/Cheese-Puffs-Cabot-SpendWithPennies-17.jpg" alt="">
+        <h3>Cheese Puffs</h3>
+        <p>Golden and crispy, filled with melting cheese.</p>
+      </div>
+      <div class="card">
+        <img src="https://thumbs.dreamstime.com/b/impress-your-guests-exquisite-mini-sandwiches-perfect-any-gathering-discover-delightful-array-appetizer-353832998.jpg" alt="">
+        <h3>Mini Sandwiches</h3>
+        <p>Light, fresh, and perfect for a quick bite.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sweet Snacks -->
+  <section class="menu" id="sweet">
+    <h2>Sweet Snacks</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="https://myurbantreats.com/wp-content/uploads/2022/01/Donuts-with-chocolate-glaze-500x500.jpg" alt="">
+        <h3>Donuts</h3>
+        <p>Soft and sugary, glazed with sweetness.</p>
+      </div>
+      <div class="card">
+        <img src="https://www.recipetineats.com/tachyon/2025/03/The-Chocolate-Chip-Cookie-of-my-dreams-_2.jpg" alt="">
+        <h3>Cookies</h3>
+        <p>Crunchy on the outside, chewy inside.</p>
+      </div>
+      <div class="card">
+        <img src="https://thecookiedoughdiaries.com/wp-content/uploads/2024/06/HERO-triple-chocolate-brownies-5-FEATURED.jpg" alt="">
+        <h3>Brownies</h3>
+        <p>Rich chocolate squares that melt in your mouth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Bites -->
+  <section class="menu" id="quick">
+    <h2>Quick Bites</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="https://aromaticessence.co/wp-content/uploads/2022/08/paneer_puff_1-773x1024.jpg" alt="">
+        <h3>Veg Patties</h3>
+        <p>Spiced veggie filling wrapped in golden crust.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.freepik.com/free-photo/top-view-pizza-mix-with-tomatoes-olives-bell-peppers-black-table_141793-13172.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+        <h3>Pizza Slices</h3>
+        <p>Cheesy, saucy, and absolutely irresistible.</p>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRynxArfYf8mXlbB__cAm0AZOW3eSKAO6wOgg&s" alt="">
+        <h3>Croissants</h3>
+        <p>Flaky and buttery, baked to perfection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Snacks -->
+  <section class="menu" id="signature">
+    <h2>Signature Snacks</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf0SW9TuU5kATrG8992Iu3Ucpj75sDKEQqQQ&s" alt="">
+        <h3>Velvet Snack Platter</h3>
+        <p>A combo of sweet & savory bites for any mood.</p>
+      </div>
+      <div class="card">
+        <img src="https://thumbs.dreamstime.com/b/delicious-food-platter-featuring-burgers-fries-ribs-sandwiches-donuts-feast-generous-spread-classic-comfort-foods-404238505.jpg" alt="">
+        <h3>Mix Snack Box</h3>
+        <p>Mini donuts, fries & sandwiches — all in one!</p>
+      </div>
+      <div class="card">
+        <img src="https://tb-static.uber.com/prod/image-proc/processed_images/e22904bc7137bf145c579bfa04e75cfe/f6deb0afc24fee6f4bd31a35e6bcbd47.jpeg" alt="">
+        <h3>Custom Combo</h3>
+        <p>Create your own perfect snack plate!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Make Your Combo -->
+  <section class="combo">
+    <h2>Make Your Combo</h2>
+    <form id="comboForm">
+      <select id="sweetChoice" required>
+        <option value="">Choose a Sweet Item</option>
+        <option>Donut</option>
+        <option>Cookie</option>
+        <option>Brownie</option>
+      </select>
+      <select id="savoryChoice" required>
+        <option value="">Choose a Savory Item</option>
+        <option>Garlic Bread</option>
+        <option>Mini Sandwich</option>
+        <option>Cheese Puff</option>
+      </select>
+      <select id="drinkChoice" required>
+        <option value="">Choose a Drink</option>
+        <option>Coffee</option>
+        <option>Milkshake</option>
+        <option>Refresher</option>
+      </select>
+      <button type="submit">Create My Combo</button>
+    </form>
+  </section>
+<!-- Footer -->
+<footer>
+  <div class="f-m">
+  <div class=" footer-top">
+    <hr class="line-left">
+    <div class="social-icons">
+     <a class="text-white" href="https://www.facebook.com/">FB</a>  |
+      <a class="text-white" href="https://www.instagram.com/">Insta</a>  |
+      <a class="text-white" href="https://www.youtube.com/">YouTube</a>  |
+      <a class="text-white" href="https://www.twitter.com/">X</a>  |
+      <a class=" text-white" href="https://www.tiktok.com/">TikTok</a>  
+    </div>
+    <hr class="line-right">
+  </div>
+
+
+  <div class="footer-middle">
+    <h2 class="footer-brand">Velvet Whisk</h2>
+    <p class="">copyright © 2025 Velvet Whisk | Made with Love</p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a> |
+      <a href="cakes.html">Cakes</a> |
+      <a href="coffee.html">Coffees & Drinks</a> |
+      <a href="snacks.html">Snacks</a> |
+      <a href="menu section/menuuu.html">Menu</a> |
+<a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  </div>
+</footer>
+
+
+  
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

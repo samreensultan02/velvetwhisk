@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Whisk | Cakes Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="menuu.css" />
+<!-- firebase sdk -->
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Velvet Whisk</h1>
+     <a href="../index.html" class="menu-link">Back To Home Page...</a>
+
+  </header>
+
+  <main class="menu">
+      <div>
+    <!-- Birthday Cakes -->
+    <section>
+      <h3>Birthday Cakes</h3>
+      <div class="item" data-name="Oreo Blast" data-price="499">
+        <span class="name">Oreo Blast</span>
+        <span class="price">₹499</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Rainbow Sprinkles" data-price="549">
+        <span class="name">Rainbow Sprinkles</span>
+        <span class="price">₹549</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Chocolate Overloaded" data-price="599">
+        <span class="name">Chocolate Overloaded</span>
+        <span class="price">₹599</span>
+        <button class="add-btn">Add</button>
+      </div>
+    </section>
+
+    <!-- Wedding Cakes -->
+    <section class="menu">
+      <h3>Wedding Cakes</h3>
+      <div class="item" data-name="Golden Glam" data-price="1499">
+        <span class="name">Golden Glam</span>
+        <span class="price">₹1499</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Classic White Tier" data-price="1699">
+        <span class="name">Classic White Tier</span>
+        <span class="price">₹1699</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Floral Fantasy" data-price="1599">
+        <span class="name">Floral Fantasy</span>
+        <span class="price">₹1599</span>
+        <button class="add-btn">Add</button>
+      </div>
+    </section>
+
+    <!-- Cupcakes -->
+    <section class="menu">
+      <h3>Cupcakes</h3>
+      <div class="item" data-name="Red Velvet Cupcake" data-price="99">
+        <span class="name">Red Velvet Cupcake</span>
+        <span class="price">₹99</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Chocolate Cupcake" data-price="89">
+        <span class="name">Chocolate Cupcake</span>
+        <span class="price">₹89</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Vanilla Frost" data-price="79">
+        <span class="name">Vanilla Frost</span>
+        <span class="price">₹79</span>
+        <button class="add-btn">Add</button>
+      </div>
+    </section>
+
+    <!-- Custom Cakes -->
+    <section class="menu">
+      <h3>Custom Cakes</h3>
+      <div class="item" data-name="Photo Cake" data-price="699">
+        <span class="name">Photo Cake</span>
+        <span class="price">₹699</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Surprise Cake" data-price="749">
+        <span class="name">Surprise Cake</span>
+        <span class="price">₹749</span>
+        <button class="add-btn">Add</button>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="menu">
+      <h3>Best Sellers</h3>
+      <div class="item" data-name="Ferrero Rocher Cake" data-price="799">
+        <span class="name">Ferrero Rocher Cake</span>
+        <span class="price">₹799</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Lotus Biscoff Cake" data-price="849">
+        <span class="name">Lotus Biscoff Cake</span>
+        <span class="price">₹849</span>
+        <button class="add-btn">Add</button>
+      </div>
+      <div class="item" data-name="Oreo Delight" data-price="749">
+        <span class="name">Oreo Delight</span>
+        <span class="price">₹749</span>
+        <button class="add-btn">Add</button>
+      </div>
+    </section>
+  </main>
+
+<!--  Coffee & Drinks Menu Start -->
+
+<!-- Hot Coffee -->
+<section class="menu">
+  <h3>Hot Coffee</h3>
+  <div class="item" data-name="Cappuccino" data-price="149">
+    <span class="name">Cappuccino</span>
+    <span class="price">₹149</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Latte" data-price="159">
+    <span class="name">Latte</span>
+    <span class="price">₹159</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Mocha" data-price="179">
+    <span class="name">Mocha</span>
+    <span class="price">₹179</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Cold Coffee -->
+<section class="menu">
+  <h3>Cold Coffee</h3>
+  <div class="item" data-name="Iced Latte" data-price="169">
+    <span class="name">Iced Latte</span>
+    <span class="price">₹169</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Chilled Mocha" data-price="189">
+    <span class="name">Chilled Mocha</span>
+    <span class="price">₹189</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Iced Americano" data-price="149">
+    <span class="name">Iced Americano</span>
+    <span class="price">₹149</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Milkshakes -->
+<section class="menu">
+  <h3>Milkshakes</h3>
+  <div class="item" data-name="Chocolate Shake" data-price="199">
+    <span class="name">Chocolate Shake</span>
+    <span class="price">₹199</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Vanilla Shake" data-price="179">
+    <span class="name">Vanilla Shake</span>
+    <span class="price">₹179</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Strawberry Shake" data-price="189">
+    <span class="name">Strawberry Shake</span>
+    <span class="price">₹189</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Refreshers -->
+<section class="menu">
+  <h3>Refreshers</h3>
+  <div class="item" data-name="Lemon Mint Cooler" data-price="159">
+    <span class="name">Lemon Mint Cooler</span>
+    <span class="price">₹159</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Berry Blast" data-price="179">
+    <span class="name">Berry Blast</span>
+    <span class="price">₹179</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Mango Refresher" data-price="169">
+    <span class="name">Mango Refresher</span>
+    <span class="price">₹169</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Special Drink -->
+<section class="menu">
+  <h3>Drink of the Day</h3>
+  <div class="item" data-name="Iced Caramel Macchiato" data-price="219">
+    <span class="name">Iced Caramel Macchiato</span>
+    <span class="price">₹219</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Coffee & Drinks End Here -->
+
+<!-- Snacks Menu Start -->
+
+<!-- Savory Snacks -->
+<section class="menu">
+  <h3>Savory Snacks</h3>
+  <div class="item" data-name="Cheese Bread Sticks" data-price="149">
+    <span class="name">Cheese Bread Sticks</span>
+    <span class="price">₹149</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Cheese Puffs" data-price="129">
+    <span class="name">Cheese Puffs</span>
+    <span class="price">₹129</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Mini Sandwich" data-price="139">
+    <span class="name">Mini Sandwich</span>
+    <span class="price">₹139</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Sweet Snacks -->
+<section class="menu">
+  <h3>Sweet Snacks</h3>
+  <div class="item" data-name="Donuts" data-price="99">
+    <span class="name">Donuts</span>
+    <span class="price">₹99</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Cookies" data-price="89">
+    <span class="name">Cookies</span>
+    <span class="price">₹89</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Brownies" data-price="119">
+    <span class="name">Brownies</span>
+    <span class="price">₹119</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Quick Bites -->
+<section class="menu">
+  <h3>Quick Bites</h3>
+  <div class="item" data-name="Veg Patties" data-price="129">
+    <span class="name">Veg Patties</span>
+    <span class="price">₹129</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Pizza Slices" data-price="149">
+    <span class="name">Pizza Slices</span>
+    <span class="price">₹149</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Croissant" data-price="159">
+    <span class="name">Croissant</span>
+    <span class="price">₹159</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+
+<!-- Signature Snacks -->
+<section class="menu">
+  <h3>Signature Snacks</h3>
+  <div class="item" data-name="Velvet Snack Platter" data-price="299">
+    <span class="name">Velvet Snack Platter</span>
+    <span class="price">₹299</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Mix Snack Box" data-price="249">
+    <span class="name">Mix Snack Box</span>
+    <span class="price">₹249</span>
+    <button class="add-btn">Add</button>
+  </div>
+  <div class="item" data-name="Custom Combo" data-price="349">
+    <span class="name">Custom Combo</span>
+    <span class="price">₹349</span>
+    <button class="add-btn">Add</button>
+  </div>
+</section>
+</div>
+<!-- Snacks Menu End -->
+
+<section class="menu">
+  <h3>New Addition: Matcha Magic </h3>
+  <div class="item" data-name="New Addition: Matcha Magic " data-price="430">
+    <span class="name">Matcha Magic </span>
+ <span class="price">₹430</span>
+    <button class="add-btn">Add</button>
+  </div>
+
+
+ <footer class="checkout-btn">
+  <a id="checkout-btn" href="../contact.html" class="btn btn-outline-dark fw-bold text-white">CheckOut</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="menuuu.js"></script>
+</body>
+</html>
